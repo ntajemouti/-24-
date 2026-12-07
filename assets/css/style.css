@@ -1,0 +1,1140 @@
+/* ==========================================================================
+   24e Campagne Nationale de Sensibilisation (/cnlcvef24/)
+   Royaume du Maroc — Ministère de la Famille, du Développement Social et de l'Égalité
+   Institutional RTL Boxed Layout (1200px) — Faithful to social.gov.ma
+   ========================================================================== */
+
+:root {
+  --color-ministry:       #A94338;
+  --color-footer-accent:  #A4463E;
+  --color-maroon:         #5A0A14;
+  --color-gold:           #E09900;
+  --color-gold-hover:     #C58400;
+  --color-gold-soft:      #FFB84D;
+  --color-warm-bg:        #FAF7F2;
+  --color-warm-border:    #EFE6DA;
+  --color-text:           #555555;
+  --color-text-dark:      #333333;
+  --color-canvas:         #F3F3F3;
+  --color-white:          #FFFFFF;
+  --shadow-elevated:      0px 45px 62px -6px rgba(18, 47, 100, 0.22);
+  --font-ar:              'Cairo', Helvetica, Arial, sans-serif;
+  --font-num:             'Montserrat', sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   1. Base Reset & Institutional 1200px Boxed Canvas
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  direction: rtl;
+  font-family: var(--font-ar);
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  overflow-x: hidden;
+  line-height: 1.75;
+}
+
+body.high-contrast {
+  filter: contrast(1.22);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.page-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: var(--color-white);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.11);
+  position: relative;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+.container-narrow {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Top Burgundy Utility Bar (#A94338)
+   -------------------------------------------------------------------------- */
+.topbar {
+  background-color: var(--color-ministry);
+  color: var(--color-white);
+  padding: 9px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.topbar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+.topbar-nav a,
+.topbar-social a {
+  color: var(--color-white);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.topbar-nav a:hover,
+.topbar-social a:hover {
+  opacity: 0.8;
+}
+
+.topbar-social {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.caret {
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   3. Sticky Main Ministry Header & Navigation
+   -------------------------------------------------------------------------- */
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background-color: var(--color-white);
+  border-bottom: 1px solid #ECECEC;
+  padding: 8px 28px;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-logo img {
+  width: 215px;
+  height: auto;
+}
+
+.search-toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-text-dark);
+  cursor: pointer;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.search-toggle-btn:hover {
+  color: var(--color-ministry);
+}
+
+.main-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.main-nav > li {
+  position: relative;
+}
+
+.main-nav > li > a {
+  color: var(--color-text-dark);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 12px 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.2s ease;
+}
+
+.main-nav > li > a:hover {
+  color: var(--color-ministry);
+}
+
+.main-nav .submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 220px;
+  background: rgba(169, 67, 56, 0.96);
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  z-index: 950;
+}
+
+.main-nav > li:hover > .submenu {
+  display: block;
+}
+
+.main-nav .submenu a {
+  display: block;
+  padding: 9px 18px;
+  color: var(--color-white);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.main-nav .submenu a:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.search-bar {
+  display: none;
+  margin-top: 10px;
+}
+
+.search-bar.open {
+  display: block;
+}
+
+.search-bar form {
+  display: flex;
+  gap: 8px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  font-family: var(--font-ar);
+  font-size: 14px;
+}
+
+.search-bar button {
+  background: var(--color-ministry);
+  color: var(--color-white);
+  border: none;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-family: var(--font-ar);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Mobile Toggle & Drawer */
+.mob-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--color-white);
+  border: 1px solid #CCCCCC;
+  border-radius: 4px;
+  padding: 8px 9px;
+  cursor: pointer;
+}
+
+.mob-toggle:hover {
+  border-color: var(--color-ministry);
+}
+
+.mob-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--color-text-dark);
+}
+
+.mob-drawer {
+  display: none;
+  position: fixed;
+  top: 76px;
+  left: 0;
+  right: 0;
+  width: 100vw;
+  max-width: 100%;
+  flex-direction: column;
+  background: var(--color-ministry);
+  z-index: 9999;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  border-top: 2px solid var(--color-gold);
+}
+
+.mob-drawer.open {
+  display: flex;
+}
+
+.mob-drawer a {
+  color: var(--color-white);
+  text-decoration: none;
+  padding: 13px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mob-drawer a:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   4. ReadSpeaker Audio Utility Strip & Fullwidth Hero Banner
+   -------------------------------------------------------------------------- */
+.readspeaker-bar {
+  background-color: #F7F7F7;
+  background-image: url('../images/motif.png');
+  background-repeat: repeat;
+  background-size: contain;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.rs-btn {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-white);
+  border: 1px solid #BDBDBD;
+  border-radius: 3px;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-ar);
+  font-size: 15px;
+  font-weight: 700;
+  color: #222222;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.rs-btn:hover {
+  border-color: var(--color-ministry);
+}
+
+.rs-label {
+  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rs-play {
+  padding: 5px 12px;
+  border-right: 1px solid #D0D0D0;
+  color: #2E7D32;
+  font-size: 13px;
+  background: #F9F9F9;
+}
+
+.hero-banner img {
+  width: 100%;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   5. Overlapping Video + Gold-Bordered Campaign Intro Card
+   -------------------------------------------------------------------------- */
+.intro-section {
+  padding: 36px 0 44px;
+  position: relative;
+  z-index: 1;
+}
+
+.video-overlap-wrap {
+  width: 64%;
+  margin-right: auto;
+  margin-left: 0;
+  position: relative;
+  z-index: 5;
+  box-shadow: var(--shadow-elevated);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #0D1624;
+}
+
+.video-overlap-wrap iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border: 0;
+}
+
+.gold-intro-card {
+  background: var(--color-white);
+  border: 2px solid var(--color-gold);
+  margin-top: -170px;
+  padding: 210px 75px 52px;
+  position: relative;
+  z-index: 1;
+}
+
+.gold-intro-card h1,
+.gold-intro-card h2 {
+  color: var(--color-gold);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+
+.gold-intro-card p {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.9;
+  margin: 0 0 16px;
+}
+
+.btn-outline-gold {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 34px;
+  border: 2px solid var(--color-gold);
+  border-radius: 100px;
+  color: var(--color-gold);
+  background: transparent;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-gold:hover {
+  background: var(--color-gold);
+  color: var(--color-white);
+}
+
+/* --------------------------------------------------------------------------
+   6. 3-Column Institutional Blurbs
+   -------------------------------------------------------------------------- */
+.blurbs-section {
+  padding: 46px 0 52px;
+}
+
+.blurbs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.blurb-col h2 {
+  color: var(--color-gold);
+  font-size: 23px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 16px;
+}
+
+.blurb-col p,
+.blurb-col li {
+  color: #666666;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.blurb-col ul {
+  margin: 0;
+  padding-right: 20px;
+}
+
+.blurb-col li {
+  margin-bottom: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Campaign Guide Bands (Digital Violence, Stats, Penal Code, Protection)
+   -------------------------------------------------------------------------- */
+.band-warm {
+  background: var(--color-warm-bg);
+  border-top: 1px solid var(--color-warm-border);
+  border-bottom: 1px solid var(--color-warm-border);
+  padding: 54px 0;
+}
+
+.band-white {
+  background: var(--color-white);
+  padding: 52px 0;
+}
+
+.section-title {
+  color: var(--color-ministry);
+  font-size: 27px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 10px;
+}
+
+.section-title-right {
+  color: var(--color-ministry);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.gold-divider {
+  width: 84px;
+  height: 3px;
+  background: var(--color-gold);
+  margin: 0 auto 28px;
+}
+
+.sub-heading {
+  color: var(--color-maroon);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 20px;
+}
+
+.definition-card {
+  background: var(--color-maroon);
+  border-right: 6px solid var(--color-gold);
+  border-radius: 8px;
+  padding: 26px 32px;
+  margin-bottom: 34px;
+}
+
+.definition-card h3 {
+  color: var(--color-gold-soft);
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.definition-card p {
+  color: var(--color-white);
+  font-size: 16px;
+  line-height: 1.85;
+  margin: 0;
+}
+
+/* Reusable Grids */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+/* 9 Forms Cards */
+.form-card {
+  background: var(--color-white);
+  border: 1px solid #E8DFD5;
+  border-top: 3px solid var(--color-gold);
+  border-radius: 8px;
+  padding: 22px 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(90, 10, 20, 0.09);
+}
+
+.icon-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #FFF4E2;
+  color: var(--color-ministry);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.form-card h4 {
+  color: var(--color-maroon);
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.form-card p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  margin: 0;
+}
+
+/* Warning Signs & Stats */
+.warn-grid {
+  margin-bottom: 44px;
+}
+
+.warn-card {
+  background: #FFF8EE;
+  border: 1px solid var(--color-gold);
+  border-right: 4px solid var(--color-gold);
+  border-radius: 6px;
+  padding: 16px 20px;
+  color: var(--color-text-dark);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.stat-card {
+  background: var(--color-white);
+  border: 1px solid #E5D9CC;
+  border-bottom: 3px solid var(--color-gold);
+  border-radius: 8px;
+  padding: 24px 18px 22px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.stat-number {
+  color: var(--color-ministry);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.stat-card p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.source-caption {
+  color: #777777;
+  font-size: 13.5px;
+  text-align: center;
+  margin: 18px 0 0;
+}
+
+/* Penal Code Cards */
+.law-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-maroon);
+  border-top: 4px solid var(--color-maroon);
+  border-radius: 8px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.law-badge {
+  display: inline-block;
+  background: var(--color-maroon);
+  color: var(--color-white);
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 4px;
+  font-size: 13.5px;
+  margin-bottom: 12px;
+}
+
+.law-card h3 {
+  color: var(--color-maroon);
+  font-size: 17.5px;
+  margin: 0 0 12px;
+}
+
+.law-card p {
+  font-size: 14.5px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.law-penalty {
+  background: #FDF3E3;
+  border-right: 3px solid var(--color-gold);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-top: 16px;
+  color: var(--color-maroon);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+/* Protection, 7 Steps & Documentation */
+.guide-panel {
+  background: var(--color-white);
+  border: 1px solid #E7DDD2;
+  border-radius: 8px;
+  padding: 28px 26px;
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.check-list li {
+  position: relative;
+  padding: 10px 30px 10px 10px;
+  margin-bottom: 8px;
+  background: #FAF6F0;
+  border-radius: 6px;
+  border-right: 3px solid var(--color-gold);
+  font-weight: 600;
+  font-size: 15px;
+  color: #444444;
+}
+
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  color: var(--color-ministry);
+  font-weight: 800;
+}
+
+.dual-tips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tip-parents {
+  background: var(--color-maroon);
+  color: var(--color-white);
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.tip-parents h4 { color: var(--color-gold-soft); margin: 0 0 6px; font-size: 16px; }
+
+.tip-girls {
+  background: #FFF4E2;
+  color: var(--color-text-dark);
+  border: 1px solid var(--color-gold);
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.tip-girls h4 { color: var(--color-ministry); margin: 0 0 6px; font-size: 16px; }
+.tip-parents p, .tip-girls p { margin: 0; line-height: 1.7; }
+
+.steps-list {
+  list-style: none;
+  counter-reset: c24step;
+  padding: 0;
+  margin: 0;
+}
+
+.steps-list li {
+  counter-increment: c24step;
+  position: relative;
+  padding: 9px 40px 9px 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed #EAE0D5;
+  font-size: 15px;
+  color: #444444;
+}
+
+.steps-list li:last-child { border-bottom: none; }
+
+.steps-list li::before {
+  content: counter(c24step);
+  position: absolute;
+  right: 0;
+  top: 11px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-maroon);
+  color: var(--color-white);
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doc-card {
+  background: #FFF9F0;
+  border: 1px solid var(--color-gold);
+  border-right: 3px solid var(--color-gold);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+.doc-card h4 { color: var(--color-maroon); font-size: 17px; margin: 0 0 8px; }
+.doc-card p { font-size: 14.5px; margin: 0; }
+
+/* --------------------------------------------------------------------------
+   8. Emergency Help Directory (19 / 177 / Central Cell)
+   -------------------------------------------------------------------------- */
+.help-banner {
+  background: var(--color-maroon);
+  border: 2px solid var(--color-gold);
+  border-radius: 10px;
+  padding: 36px 34px;
+  margin-top: 40px;
+}
+
+.help-banner h2 {
+  color: var(--color-gold-soft);
+  font-size: 27px;
+  text-align: center;
+  margin: 0 0 10px;
+}
+
+.help-subtitle {
+  color: var(--color-white);
+  font-size: 16.5px;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 28px;
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2.2fr;
+  gap: 18px;
+}
+
+.emergency-card {
+  background: var(--color-ministry);
+  border: 1px solid var(--color-gold);
+  border-radius: 8px;
+  padding: 22px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.emergency-card h3 { color: #FFE0A3; font-size: 20px; margin: 0 0 6px; }
+.emergency-card a {
+  color: var(--color-white);
+  font-family: var(--font-num);
+  font-size: 46px;
+  font-weight: 800;
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+.cell-card {
+  background: var(--color-white);
+  border-radius: 8px;
+  padding: 20px 22px;
+}
+
+.cell-card h3 { color: var(--color-maroon); font-size: 18.5px; margin: 0 0 4px; }
+.cell-card .fr-sub { font-size: 12.5px; color: #8A5A44; margin: 0 0 10px; }
+.cell-card p { color: var(--color-text-dark); font-size: 14.5px; margin: 0 0 6px; }
+.cell-card a { color: var(--color-ministry); font-weight: 700; text-decoration: none; }
+
+/* --------------------------------------------------------------------------
+   9. Visual Identity Box (Overhanging Studio Preview) & Bilingual Posters
+   -------------------------------------------------------------------------- */
+.visual-id-section {
+  padding: 28px 0 46px;
+}
+
+.visual-id-box {
+  background: var(--color-white);
+  border: 2px solid var(--color-gold);
+  padding: 36px 40px 36px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.visual-id-media {
+  width: 48%;
+  margin-right: -72px;
+  position: relative;
+  z-index: 3;
+}
+
+.visual-id-media img {
+  width: 100%;
+  border-radius: 4px;
+  box-shadow: var(--shadow-elevated);
+}
+
+.visual-id-content {
+  width: 52%;
+}
+
+.visual-id-content h3 {
+  color: var(--color-gold);
+  font-size: 24px;
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+
+.visual-id-content p {
+  color: #666666;
+  font-size: 15.5px;
+  margin: 0 0 22px;
+}
+
+.dl-actions { text-align: center; }
+
+.btn-solid-gold {
+  display: inline-block;
+  background: var(--color-gold);
+  color: var(--color-white);
+  font-size: 18px;
+  font-weight: 700;
+  padding: 13px 34px;
+  border-radius: 12px;
+  text-decoration: none;
+  margin-bottom: 14px;
+  transition: background 0.2s ease;
+}
+
+.btn-solid-gold:hover { background: var(--color-gold-hover); }
+
+.secondary-dl-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-outline-sm {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--color-maroon);
+  color: var(--color-maroon);
+  background: var(--color-white);
+  transition: all 0.2s ease;
+}
+
+.btn-outline-sm:hover { background: var(--color-maroon); color: var(--color-white); }
+.btn-outline-sm.alt { border-color: var(--color-ministry); color: var(--color-ministry); }
+.btn-outline-sm.alt:hover { background: var(--color-ministry); color: var(--color-white); }
+
+.posters-section {
+  padding: 10px 0 56px;
+}
+
+.poster-card {
+  background: var(--color-white);
+  border: 1px solid #EAE2D9;
+  border-radius: 8px;
+  padding: 14px 14px 16px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease;
+}
+
+.poster-card:hover { transform: translateY(-3px); }
+.poster-card p { margin: 12px 0 0; font-weight: 700; color: var(--color-maroon); font-size: 15px; }
+
+/* --------------------------------------------------------------------------
+   10. Institutional 5-Column Ministry Footer & Copyright Bar
+   -------------------------------------------------------------------------- */
+.ministry-footer {
+  background-color: var(--color-white);
+  background-image: url('../images/motif.png');
+  background-repeat: repeat;
+  background-size: 40%;
+  border-top: 5px solid var(--color-footer-accent);
+  padding: 46px 48px 28px;
+}
+
+.footer-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+.footer-row-1 {
+  border-bottom: 2px solid #DDDDDD;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+}
+
+.ministry-footer h3 {
+  color: #000000;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.ministry-footer h3 a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.ministry-footer ul {
+  list-style: disc;
+  margin: 0;
+  padding-right: 18px;
+}
+
+.ministry-footer li {
+  margin-bottom: 6px;
+}
+
+.ministry-footer li a {
+  color: #595959;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.ministry-footer li a:hover {
+  color: var(--color-ministry);
+}
+
+.copyright-bar {
+  background-color: var(--color-footer-accent);
+  color: var(--color-white);
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   11. Floating Share Bar & Accessibility Panel (Desktop > 1290px)
+   -------------------------------------------------------------------------- */
+.floating-share {
+  position: fixed;
+  right: 0;
+  top: 42%;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.14);
+}
+
+.floating-share a,
+.floating-share button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  text-decoration: none;
+  border: none;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.fs-fb  { background: #1877F2; }
+.fs-in  { background: #0A66C2; }
+.fs-wa  { background: #25D366; }
+.fs-x   { background: #111111; }
+.fs-top { background: #777777; font-size: 13px; }
+
+.a11y-btn {
+  position: fixed;
+  left: 8px;
+  top: 42%;
+  z-index: 950;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.a11y-panel {
+  display: none;
+  position: fixed;
+  left: 60px;
+  top: 40%;
+  z-index: 960;
+  background: var(--color-white);
+  border: 2px solid var(--color-ministry);
+  border-radius: 8px;
+  padding: 14px;
+  width: 190px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a11y-panel.open { display: flex; }
+.a11y-panel strong { color: var(--color-maroon); font-size: 14px; }
+.a11y-panel button {
+  background: #F5F5F5;
+  border: 1px solid #DDDDDD;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family: var(--font-ar);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.a11y-panel button:hover { background: var(--color-ministry); color: var(--color-white); }
+
+/* --------------------------------------------------------------------------
+   12. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1290px) {
+  .floating-share,
+  .a11y-btn { display: none; }
+}
+
+@media (max-width: 1024px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .blurbs-grid { grid-template-columns: 1fr; }
+  .help-grid { grid-template-columns: 1fr 1fr; }
+  .cell-card { grid-column: 1 / -1; }
+  .visual-id-box { flex-direction: column; padding: 28px 20px; }
+  .visual-id-media { width: 100%; margin-right: 0; }
+  .visual-id-content { width: 100%; }
+  .gold-intro-card { margin-top: -115px; padding: 165px 38px 40px; }
+  .video-overlap-wrap { width: 80%; }
+  .footer-grid-5 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 980px) {
+  .topbar, .main-nav, .search-toggle-btn { display: none; }
+  .mob-toggle { display: inline-flex; }
+}
+
+@media (max-width: 767px) {
+  .main-header { padding: 8px 14px; }
+  .header-logo img { width: 155px; }
+  .container { padding: 0 16px; }
+  .video-overlap-wrap { width: 100%; box-shadow: 0 16px 32px rgba(18, 47, 100, 0.16); }
+  .gold-intro-card { margin-top: 16px; padding: 28px 20px; }
+  .gold-intro-card h2 { font-size: 23px; }
+  .grid-3, .grid-2, .grid-4, .help-grid, .dual-tips, .footer-grid-5 { grid-template-columns: 1fr; }
+  .ministry-footer { padding: 32px 20px 20px; }
+}
