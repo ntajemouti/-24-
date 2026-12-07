@@ -1,0 +1,654 @@
+/* =====================================================================
+   Moroccan Ministry Official Institutional Styling (cnlcvef22 -> 24)
+   ===================================================================== */
+html, body {
+  font-family: 'Cairo', Helvetica, Arial, sans-serif !important;
+  scroll-behavior: smooth;
+}
+body.elementor-template-canvas {
+  background-color: #f3f3f3 !important;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+/* 1200px Centered Boxed Institutional Frame (matches Divi et_boxed_layout on social.gov.ma) */
+body.elementor-template-canvas .elementor[data-elementor-type="wp-page"] {
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.11);
+  position: relative;
+}
+
+/* Top Utility Bar (#A94338) */
+.msisf-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 26px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.msisf-topbar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+.msisf-topbar-nav a,
+.msisf-topbar-social a {
+  color: #ffffff !important;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.msisf-topbar-nav a:hover,
+.msisf-topbar-social a:hover {
+  opacity: 0.8;
+}
+.msisf-topbar-social {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.msisf-caret {
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+/* Main Ministry Sticky Header */
+.msisf-main-header {
+  position: sticky !important;
+  top: 0;
+  z-index: 9990 !important;
+  background-color: #ffffff !important;
+  overflow: visible !important;
+}
+body.admin-bar .msisf-main-header {
+  top: 32px;
+}
+@media (max-width: 782px) {
+  body.admin-bar .msisf-main-header {
+    top: 0;
+  }
+}
+.msisf-main-header > .e-con {
+  position: static !important;
+}
+.msisf-intro-section {
+  position: relative;
+  z-index: 1 !important;
+}
+.msisf-mainnav-wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.msisf-search-btn,
+.msisf-search-btn:hover,
+.msisf-search-btn:focus {
+  background: transparent !important;
+  border: none !important;
+  color: #333333 !important;
+  cursor: pointer;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: none !important;
+}
+.msisf-search-btn:hover { color: #A94338 !important; }
+.msisf-mainnav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.msisf-mainnav > li {
+  position: relative;
+}
+.msisf-mainnav > li > a {
+  color: #333333 !important;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 12px 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.2s ease;
+}
+.msisf-mainnav > li > a:hover {
+  color: #A94338 !important;
+}
+.msisf-mainnav .msisf-sub {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 220px;
+  background: rgba(169, 67, 56, 0.95);
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  z-index: 999;
+}
+.msisf-mainnav > li:hover > .msisf-sub {
+  display: block;
+}
+.msisf-mainnav .msisf-sub li a {
+  display: block;
+  padding: 9px 18px;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.msisf-mainnav .msisf-sub li a:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.msisf-search-bar {
+  display: none;
+  margin-top: 8px;
+}
+.msisf-search-bar.open {
+  display: block;
+}
+.msisf-search-bar form {
+  display: flex;
+  gap: 8px;
+}
+.msisf-search-bar input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+}
+.msisf-search-bar button {
+  background: #A94338;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+.msisf-mob-toggle,
+.msisf-mob-toggle:hover,
+.msisf-mob-toggle:focus {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: #ffffff !important;
+  border: 1px solid #cccccc !important;
+  border-radius: 4px;
+  padding: 8px 9px;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+.msisf-mob-toggle:hover,
+.msisf-mob-toggle:focus {
+  border-color: #A94338 !important;
+  background: #fff6f5 !important;
+}
+.msisf-mob-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #333333;
+}
+.msisf-mob-drawer {
+  display: none;
+  position: fixed;
+  top: 76px;
+  left: 0;
+  right: 0;
+  width: 100vw;
+  max-width: 100%;
+  flex-direction: column;
+  background: #A94338;
+  z-index: 999999 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  border-top: 2px solid #E09900;
+}
+.msisf-mob-drawer.open {
+  display: flex;
+}
+.msisf-mob-drawer a {
+  color: #ffffff !important;
+  text-decoration: none;
+  padding: 13px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: right;
+}
+.msisf-mob-drawer a:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* Override Hello Elementor default button hover pink on utility buttons */
+button.msisf-rs-btn,
+button.msisf-rs-btn:hover,
+button.msisf-rs-btn:focus {
+  background: #ffffff !important;
+  color: #222222 !important;
+}
+button.msisf-a11y-btn,
+button.msisf-a11y-btn:hover,
+button.msisf-a11y-btn:focus {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Secondary PDF buttons side by side */
+.msisf-secondary-dl-row > .elementor-widget-button {
+  width: auto !important;
+}
+
+/* Guarantee exact 5 equal columns in Ministry Footer on Desktop */
+@media (min-width: 1025px) {
+  .msisf-footer-row {
+    flex-wrap: nowrap !important;
+  }
+  .msisf-footer-row > .e-con {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+}
+
+/* ReadSpeaker Utility Bar */
+.msisf-rs-bar {
+  display: flex;
+  justify-content: flex-end;
+  direction: rtl;
+}
+.msisf-rs-btn {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #bdbdbd;
+  border-radius: 3px;
+  padding: 0;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #222222;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.msisf-rs-label {
+  padding: 5px 14px;
+  display: inline-flex;
+  align-items: center;
+}
+.msisf-rs-play {
+  padding: 5px 12px;
+  border-right: 1px solid #d0d0d0;
+  color: #2e7d32;
+  font-size: 13px;
+  background: #f9f9f9;
+}
+.msisf-rs-btn:hover {
+  border-color: #A94338;
+}
+
+/* Hero Banner */
+.msisf-hero-img img {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+
+/* Countdown Timer (exact cnlcvef22 radial-gradient) */
+.msisf-countdown-box {
+  background: radial-gradient(circle at top left, #e09900 1%, #d431ed 85%);
+  padding: 36px 20px;
+  text-align: center;
+  color: #ffffff;
+}
+.msisf-cd-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+}
+.msisf-cd-unit {
+  min-width: 96px;
+}
+.msisf-cd-val {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 60px;
+  font-weight: 500;
+  line-height: 1.05;
+  color: #ffffff;
+}
+.msisf-cd-sep {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1;
+  color: #ffffff;
+  padding-top: 2px;
+}
+.msisf-cd-lbl {
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f0e6f5;
+  margin-top: 8px;
+}
+
+/* Overlapping Video + Gold-Bordered Intro Card (exact cnlcvef22 geometry) */
+.msisf-video-overlap-wrap {
+  margin-right: auto !important;
+  margin-left: 0 !important;
+  box-shadow: 0px 45px 62px -6px rgba(18, 47, 100, 0.22);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #0d1624;
+  position: relative;
+}
+.msisf-gold-intro-card {
+  margin-top: -170px !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Blurbs & Lists */
+.msisf-blurb-list {
+  margin: 0;
+  padding-right: 20px;
+  list-style-type: disc;
+}
+.msisf-blurb-list li {
+  margin-bottom: 6px;
+}
+
+/* Digital Violence Cards & Hover */
+.msisf-form-card {
+  border-top-color: #E09900 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.msisf-form-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(90, 10, 20, 0.09);
+}
+.msisf-form-card .elementor-icon-box-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+}
+.msisf-stat-card {
+  border-bottom-color: #E09900 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+.msisf-law-card {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+.msisf-law-badge {
+  display: inline-block;
+  background: #5A0A14;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 4px;
+  font-size: 13.5px;
+}
+
+/* Protection & Steps Lists */
+.msisf-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+.msisf-check-list li {
+  position: relative;
+  padding: 10px 30px 10px 10px;
+  margin-bottom: 8px;
+  background: #FAF6F0;
+  border-radius: 6px;
+  border-right: 3px solid #E09900;
+  font-weight: 600;
+}
+.msisf-check-list li::before {
+  content: "✓";
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  color: #A94338;
+  font-weight: 800;
+}
+.msisf-dual-tips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.msisf-tip-box {
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.msisf-tip-box h4 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+.msisf-tip-box p {
+  margin: 0;
+  line-height: 1.7;
+}
+.msisf-tip-parents {
+  background: #5A0A14;
+  color: #ffffff;
+}
+.msisf-tip-parents h4 { color: #FFB84D; }
+.msisf-tip-girls {
+  background: #FFF4E2;
+  color: #333333;
+  border: 1px solid #E09900;
+}
+.msisf-tip-girls h4 { color: #A94338; }
+
+.msisf-steps-list {
+  list-style: none;
+  counter-reset: c24step;
+  padding: 0;
+  margin: 0;
+}
+.msisf-steps-list li {
+  counter-increment: c24step;
+  position: relative;
+  padding: 9px 40px 9px 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed #EAE0D5;
+  line-height: 1.75;
+}
+.msisf-steps-list li:last-child {
+  border-bottom: none;
+}
+.msisf-steps-list li::before {
+  content: counter(c24step);
+  position: absolute;
+  right: 0;
+  top: 11px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #5A0A14;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Visual Identity Overhanging Image (exact cnlcvef22 signature offset!) */
+.msisf-visual-id-img-col {
+  margin-right: -72px !important;
+  position: relative;
+  z-index: 3;
+}
+.msisf-visual-id-img img {
+  box-shadow: 0px 45px 62px -6px rgba(18, 47, 100, 0.22);
+  border-radius: 4px;
+  display: block;
+}
+.msisf-poster-card {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease;
+}
+.msisf-poster-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Footer Links */
+.msisf-footer-list {
+  list-style: disc;
+  margin: 0;
+  padding-right: 18px;
+}
+.msisf-footer-list li {
+  margin-bottom: 6px;
+}
+.msisf-footer-list li a {
+  color: #595959 !important;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.msisf-footer-list li a:hover {
+  color: #A94338 !important;
+}
+
+/* Floating Right Share Bar & Left Accessibility Button (matches social.gov.ma) */
+.msisf-floating-share {
+  position: fixed;
+  right: 0;
+  top: 42%;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.14);
+}
+.msisf-floating-share a,
+.msisf-floating-share button {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff !important;
+  text-decoration: none;
+  border: none;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.msisf-floating-share a:hover,
+.msisf-floating-share button:hover { opacity: 0.88; }
+.msisf-floating-share .fs-fb  { background: #1877F2; }
+.msisf-floating-share .fs-in  { background: #0A66C2; }
+.msisf-floating-share .fs-wa  { background: #25D366; }
+.msisf-floating-share .fs-x   { background: #111111; }
+.msisf-floating-share .fs-top { background: #777777; font-size: 13px; }
+
+.msisf-a11y-btn {
+  position: fixed;
+  left: 8px;
+  top: 42%;
+  z-index: 950;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.msisf-a11y-panel {
+  display: none;
+  position: fixed;
+  left: 60px;
+  top: 40%;
+  z-index: 960;
+  background: #ffffff;
+  border: 2px solid #A94338;
+  border-radius: 8px;
+  padding: 14px;
+  width: 190px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  flex-direction: column;
+  gap: 8px;
+}
+.msisf-a11y-panel.open { display: flex; }
+.msisf-a11y-panel strong { color: #5A0A14; font-size: 14px; }
+.msisf-a11y-panel button {
+  background: #f5f5f5;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.msisf-a11y-panel button:hover { background: #A94338; color: #ffffff; }
+body.msisf-high-contrast {
+  filter: contrast(1.22);
+}
+
+/* =====================================================================
+   Responsive Breakpoints (matches Divi 980px & 767px on social.gov.ma)
+   ===================================================================== */
+@media (max-width: 1290px) {
+  .msisf-floating-share, .msisf-a11y-btn { display: none !important; }
+}
+
+@media (max-width: 1024px) {
+  .msisf-visual-id-img-col {
+    margin-right: 0 !important;
+    margin-bottom: 24px !important;
+  }
+  .msisf-gold-intro-card {
+    margin-top: -120px !important;
+  }
+  .msisf-cd-val { font-size: 42px; }
+  .msisf-cd-sep { font-size: 38px; }
+  .msisf-cd-unit { min-width: 72px; }
+}
+
+@media (max-width: 980px) {
+  .msisf-topbar-section { display: none !important; }
+  .msisf-mainnav, .msisf-search-btn { display: none !important; }
+  .msisf-mob-toggle { display: inline-flex !important; }
+}
+
+@media (max-width: 767px) {
+  .msisf-gold-intro-card {
+    margin-top: 16px !important;
+  }
+  .msisf-video-overlap-wrap {
+    box-shadow: 0 16px 32px rgba(18, 47, 100, 0.16);
+  }
+  .msisf-cd-val { font-size: 31px; }
+  .msisf-cd-sep { font-size: 28px; }
+  .msisf-cd-unit { min-width: 56px; }
+  .msisf-cd-grid { gap: 8px; }
+  .msisf-countdown-box { padding: 24px 10px; }
+  .msisf-dual-tips { grid-template-columns: 1fr; }
+  .msisf-floating-share, .msisf-a11y-btn { display: none !important; }
+}

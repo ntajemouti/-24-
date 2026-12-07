@@ -1,0 +1,732 @@
+<!-- =====================================================================
+     24e CAMPAGNE NATIONALE (cnlcvef24) — MODULE CODE DIVI PRÊT À COLLER
+     Pour intégration directe dans WordPress + Divi Builder sur social.gov.ma
+     (Conserve automatiquement l'en-tête, le menu, ReadSpeaker et le pied
+      de page officiels de social.gov.ma sans installer Elementor !)
+     ===================================================================== -->
+<style>
+.c24-divi-root,
+.c24-divi-root * {
+  box-sizing: border-box;
+  font-family: 'Cairo', Helvetica, Arial, sans-serif;
+}
+.c24-divi-root {
+  direction: rtl;
+  text-align: right;
+  color: #555555;
+  background: #ffffff;
+  width: 100%;
+  margin: 0 auto;
+}
+.c24-divi-root img { max-width: 100%; height: auto; display: block; }
+.c24-hero { width: 100%; margin: 0; padding: 0; }
+.c24-hero img { width: 100%; display: block; }
+
+/* Intro Section: Overlapping Video + Gold Bordered Card (exact cnlcvef22 geometry) */
+.c24-intro-wrap { max-width: 960px; margin: 36px auto 44px; padding: 0 20px; position: relative; }
+.c24-video-box {
+  width: 64%;
+  margin-right: auto;
+  margin-left: 0;
+  position: relative;
+  z-index: 5;
+  box-shadow: 0px 45px 62px -6px rgba(18, 47, 100, 0.22);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #0d1624;
+}
+.c24-video-box iframe { width: 100%; aspect-ratio: 16 / 9; display: block; border: 0; }
+.c24-gold-card {
+  background: #ffffff;
+  border: 2px solid #E09900;
+  margin-top: -170px;
+  padding: 210px 75px 52px;
+  position: relative;
+  z-index: 1;
+}
+.c24-gold-card h2 {
+  color: #E09900 !important;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+.c24-gold-card p {
+  color: #555555;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.9;
+  margin: 0 0 16px;
+}
+.c24-pill-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 34px;
+  border: 2px solid #E09900;
+  border-radius: 100px;
+  color: #E09900 !important;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+}
+.c24-pill-btn:hover { background: #E09900; color: #ffffff !important; }
+
+/* 3-Column Blurbs (exact cnlcvef22) */
+.c24-blurbs {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 46px 28px 52px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.c24-blurb h2 {
+  color: #E09900 !important;
+  font-size: 23px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 16px;
+}
+.c24-blurb p, .c24-blurb li {
+  color: #666666;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.c24-blurb ul { margin: 0; padding-right: 20px; list-style: disc; }
+.c24-blurb li { margin-bottom: 6px; }
+
+/* Section Band & Headings */
+.c24-band-warm {
+  background: #FAF7F2;
+  border-top: 1px solid #EFE6DA;
+  border-bottom: 1px solid #EFE6DA;
+  padding: 54px 30px;
+}
+.c24-band-white { padding: 52px 30px; background: #ffffff; }
+.c24-inner { max-width: 1080px; margin: 0 auto; }
+.c24-sec-title {
+  color: #A94338 !important;
+  font-size: 27px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 10px;
+}
+.c24-sec-title-r {
+  color: #A94338 !important;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: right;
+  margin: 0 0 18px;
+}
+.c24-divider {
+  width: 84px;
+  height: 3px;
+  background: #E09900;
+  margin: 0 auto 28px;
+}
+
+/* Definition Card */
+.c24-def-box {
+  background: #5A0A14;
+  border-right: 6px solid #E09900;
+  border-radius: 8px;
+  padding: 26px 32px;
+  margin-bottom: 34px;
+}
+.c24-def-box h3 { color: #FFB84D !important; font-size: 20px; font-weight: 700; margin: 0 0 10px; }
+.c24-def-box p { color: #ffffff; font-size: 16px; line-height: 1.85; margin: 0; }
+
+/* 9 Forms 3x3 Grid */
+.c24-sub-h3 { color: #5A0A14 !important; font-size: 22px; font-weight: 700; margin: 0 0 20px; }
+.c24-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.c24-form-card {
+  background: #ffffff;
+  border: 1px solid #E8DFD5;
+  border-top: 3px solid #E09900;
+  border-radius: 8px;
+  padding: 22px 20px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+}
+.c24-icon-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #FFF4E2;
+  color: #A94338;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.c24-form-card h4 { color: #5A0A14 !important; font-size: 18px; font-weight: 700; margin: 0 0 8px; }
+.c24-form-card p { color: #555555; font-size: 14.5px; line-height: 1.75; margin: 0; }
+
+/* Warning Signs + 4 Stats */
+.c24-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.c24-warn-card {
+  background: #FFF8EE;
+  border: 1px solid #E09900;
+  border-right: 4px solid #E09900;
+  border-radius: 6px;
+  padding: 16px 20px;
+  color: #333333;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+.c24-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
+.c24-stat-card {
+  background: #ffffff;
+  border: 1px solid #E5D9CC;
+  border-bottom: 3px solid #E09900;
+  border-radius: 8px;
+  padding: 24px 18px 22px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+}
+.c24-stat-num { color: #A94338; font-size: 32px; font-weight: 800; line-height: 1.3; margin-bottom: 10px; }
+.c24-stat-card p { color: #555555; font-size: 14.5px; line-height: 1.7; margin: 0; }
+.c24-source { color: #777777; font-size: 13.5px; text-align: center; margin: 0; }
+
+/* Penal Code Cards */
+.c24-law-card {
+  background: #ffffff;
+  border: 1px solid #5A0A14;
+  border-top: 4px solid #5A0A14;
+  border-radius: 8px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+.c24-law-badge {
+  display: inline-block;
+  background: #5A0A14;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 4px;
+  font-size: 13.5px;
+  margin-bottom: 12px;
+}
+.c24-law-card h3 { color: #5A0A14 !important; font-size: 17.5px; font-weight: 700; margin: 0 0 12px; }
+.c24-law-card p { color: #555555; font-size: 14.5px; line-height: 1.8; margin: 0; }
+.c24-law-penalty {
+  background: #FDF3E3;
+  border-right: 3px solid #E09900;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-top: 16px;
+  color: #5A0A14;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+/* Protection + 7 Steps + Documentation */
+.c24-panel {
+  background: #ffffff;
+  border: 1px solid #E7DDD2;
+  border-radius: 8px;
+  padding: 28px 26px;
+}
+.c24-check-list { list-style: none !important; padding: 0 !important; margin: 0 0 20px !important; }
+.c24-check-list li {
+  position: relative;
+  padding: 10px 30px 10px 10px;
+  margin-bottom: 8px;
+  background: #FAF6F0;
+  border-radius: 6px;
+  border-right: 3px solid #E09900;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #444444;
+}
+.c24-check-list li::before { content: "✓"; position: absolute; right: 10px; top: 10px; color: #A94338; font-weight: 800; }
+.c24-dual-tips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.c24-tip-parents { background: #5A0A14; color: #ffffff; padding: 14px 16px; border-radius: 6px; font-size: 14px; }
+.c24-tip-parents h4 { color: #FFB84D !important; font-size: 16px; font-weight: 800; margin: 0 0 6px; }
+.c24-tip-girls { background: #FFF4E2; color: #333333; border: 1px solid #E09900; padding: 14px 16px; border-radius: 6px; font-size: 14px; }
+.c24-tip-girls h4 { color: #A94338 !important; font-size: 16px; font-weight: 800; margin: 0 0 6px; }
+.c24-tip-parents p, .c24-tip-girls p { margin: 0; line-height: 1.7; }
+
+.c24-steps-list { list-style: none !important; counter-reset: c24s; padding: 0 !important; margin: 0 !important; }
+.c24-steps-list li {
+  counter-increment: c24s;
+  position: relative;
+  padding: 9px 40px 9px 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed #EAE0D5;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #444444;
+}
+.c24-steps-list li:last-child { border-bottom: none; }
+.c24-steps-list li::before {
+  content: counter(c24s);
+  position: absolute;
+  right: 0;
+  top: 11px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #5A0A14;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.c24-doc-card {
+  background: #FFF9F0;
+  border: 1px solid #E09900;
+  border-right: 3px solid #E09900;
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+.c24-doc-card h4 { color: #5A0A14 !important; font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+.c24-doc-card p { color: #555555; font-size: 14.5px; line-height: 1.75; margin: 0; }
+
+/* Emergency Help Banner */
+.c24-help-box {
+  background: #5A0A14;
+  border: 2px solid #E09900;
+  border-radius: 10px;
+  padding: 36px 34px;
+}
+.c24-help-box h2 { color: #FFB84D !important; font-size: 27px; font-weight: 700; text-align: center; margin: 0 0 10px; }
+.c24-help-sub { color: #ffffff; font-size: 16.5px; font-weight: 600; text-align: center; margin: 0 0 28px; }
+.c24-help-grid { display: grid; grid-template-columns: 1fr 1fr 2.2fr; gap: 18px; align-items: stretch; }
+.c24-num-card {
+  background: #A94338;
+  border: 1px solid #E09900;
+  border-radius: 8px;
+  padding: 22px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.c24-num-card h3 { color: #FFE0A3 !important; font-size: 20px; font-weight: 700; margin: 0 0 6px; }
+.c24-num-card a { color: #ffffff !important; font-family: 'Montserrat', sans-serif; font-size: 46px; font-weight: 800; text-decoration: none !important; line-height: 1.1; }
+.c24-cell-card { background: #ffffff; border-radius: 8px; padding: 20px 22px; }
+.c24-cell-card h3 { color: #5A0A14 !important; font-size: 18.5px; font-weight: 700; margin: 0 0 4px; }
+.c24-cell-card p { color: #333333; font-size: 14.5px; line-height: 1.65; margin: 0 0 6px; }
+.c24-cell-card a { color: #A94338 !important; font-weight: 700; text-decoration: none !important; }
+
+/* Visual Identity Gold Box (exact cnlcvef22 overhang!) */
+.c24-vid-outer { max-width: 960px; margin: 28px auto 46px; padding: 0 20px; }
+.c24-vid-box {
+  background: #ffffff;
+  border: 2px solid #E09900;
+  padding: 36px 40px 36px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.c24-vid-img-col { width: 48%; margin-right: -72px; position: relative; z-index: 3; }
+.c24-vid-img-col img { width: 100%; border-radius: 4px; box-shadow: 0px 45px 62px -6px rgba(18, 47, 100, 0.22); }
+.c24-vid-text-col { width: 52%; text-align: right; }
+.c24-vid-text-col h3 { color: #E09900 !important; font-size: 24px; font-weight: 700; line-height: 1.55; margin: 0 0 14px; }
+.c24-vid-text-col p { color: #666666; font-size: 15.5px; line-height: 1.8; margin: 0 0 22px; }
+.c24-dl-actions { text-align: center; }
+.c24-zip-btn {
+  display: inline-block;
+  background: #E09900;
+  color: #ffffff !important;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 13px 34px;
+  border-radius: 12px;
+  text-decoration: none !important;
+  margin-bottom: 14px;
+}
+.c24-zip-btn:hover { background: #C58400; }
+.c24-sec-dl-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.c24-outline-btn {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none !important;
+  border: 1px solid #5A0A14;
+  color: #5A0A14 !important;
+  background: #ffffff;
+}
+.c24-outline-btn:hover { background: #5A0A14; color: #ffffff !important; }
+.c24-outline-btn.alt { border-color: #A94338; color: #A94338 !important; }
+.c24-outline-btn.alt:hover { background: #A94338; color: #ffffff !important; }
+
+/* Bilingual Posters */
+.c24-posters-wrap { max-width: 960px; margin: 0 auto; padding: 10px 20px 56px; }
+.c24-poster-card {
+  background: #ffffff;
+  border: 1px solid #EAE2D9;
+  border-radius: 8px;
+  padding: 14px 14px 16px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+.c24-poster-card p { margin: 12px 0 0; font-weight: 700; color: #5A0A14; font-size: 15px; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .c24-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .c24-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .c24-blurbs { grid-template-columns: 1fr; }
+  .c24-help-grid { grid-template-columns: 1fr 1fr; }
+  .c24-cell-card { grid-column: 1 / -1; }
+  .c24-vid-box { flex-direction: column; padding: 28px 20px; }
+  .c24-vid-img-col { width: 100%; margin-right: 0; }
+  .c24-vid-text-col { width: 100%; }
+  .c24-gold-card { margin-top: -110px; padding: 160px 36px 40px; }
+  .c24-video-box { width: 82%; }
+}
+@media (max-width: 767px) {
+  .c24-video-box { width: 100%; }
+  .c24-gold-card { margin-top: 16px; padding: 28px 20px; }
+  .c24-gold-card h2 { font-size: 23px; }
+  .c24-grid-3, .c24-grid-2, .c24-grid-4, .c24-help-grid, .c24-dual-tips { grid-template-columns: 1fr; }
+  .c24-band-warm, .c24-band-white { padding: 34px 16px; }
+}
+</style>
+
+<!-- =====================================================================
+     ETAPE UNIQUE POUR LE WEBMASTER :
+     1. Téléverser les 7 fichiers du dossier "3-Medias-Officiels/" dans
+        WordPress > Médias > Ajouter.
+     2. Vérifier / adapter les 7 chemins ci-dessous (par défaut /2026/12/).
+     ===================================================================== -->
+<script>
+window.C24_MEDIA = {
+  bannerHero:  '/wp-content/uploads/2026/12/banner-24-hero.jpg',
+  chartPrev:   '/wp-content/uploads/2026/12/charte-graphique-24-preview.jpg',
+  posterAr:    '/wp-content/uploads/2026/12/poster-24-ar.png',
+  posterFr:    '/wp-content/uploads/2026/12/poster-24-fr.png',
+  depliantPdf: '/wp-content/uploads/2026/12/Depliant-Violence-Numerique-Campagne-24.pdf',
+  affichesPdf: '/wp-content/uploads/2026/12/Affiches-Campagne-Nationale-24-AR-FR.pdf',
+  kitZip:      '/wp-content/uploads/2026/12/Identite-Visuelle-Campagne-24.zip'
+};
+</script>
+
+<div class="c24-divi-root" dir="rtl">
+
+  <!-- 1. HERO BANNER -->
+  <section class="c24-hero">
+    <img data-c24-src="bannerHero" src="/wp-content/uploads/2026/12/banner-24-hero.jpg" alt="الحملة الوطنية التحسيسية 24 لوقف العنف ضد النساء والفتيات - من أجل فضاء رقمي آمن للنساء والفتيات" />
+  </section>
+
+  <!-- 2. OVERLAPPING VIDEO + GOLD-BORDERED INTRO CARD -->
+  <section class="c24-intro-wrap" id="campaign-intro">
+    <div class="c24-video-box">
+      <iframe src="https://www.youtube.com/embed/bmrFzKt6wgo?controls=1&amp;rel=0&amp;playsinline=1&amp;modestbranding=1" title="الحملة الوطنية 24 لوقف العنف ضد النساء والفتيات" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="c24-gold-card">
+      <h2>الحملة الوطنية 24 لوقف العنف ضد النساء والفتيات</h2>
+      <p>تطلق <strong>وزارة الأسرة والتنمية الاجتماعية والمساواة</strong>، بشراكة مع <strong>صندوق الأمم المتحدة للسكان (UNFPA)</strong> وبدعم من <strong>الشؤون العالمية كندا</strong>، <strong>الحملة الوطنية التحسيسية الرابعة والعشرين (24) لوقف العنف ضد النساء والفتيات</strong>، حول موضوع: <strong>«من أجل فضاء رقمي آمن للنساء والفتيات»</strong>، وتحت نداء <strong>«ماشي بوحدك... كلنا معاك»</strong>.</p>
+      <p>وتركز هذه الدورة على الوقاية من <strong>العنف الرقمي</strong> ومناهضته بمختلف أشكاله، وفق مقاربة متجددة ومستدامة تنتقل من التعبئة الموسمية إلى <strong>برنامج عمل متواصل على مدار السنة</strong>، يجمع بين المبادرات التواصلية والرقمية وأنشطة القرب، وتقوية آليات التبليغ والحماية والتكفل، وذلك بالموازاة مع أوراش مراجعة القانون رقم 103.13 المتعلق بمحاربة العنف ضد النساء، وإعداد الاستراتيجية الوطنية لمحاربة العنف ضد النساء والفتيات (2027–2031).</p>
+      <p>ويتزامن إطلاق هذه الحملة الوطنية التحسيسية مع الحملة الأممية لمناهضة العنف القائم على النوع الاجتماعي (16 يوماً من التعبئة الممتدة من 25 نونبر، اليوم العالمي للقضاء على العنف ضد النساء، إلى 10 دجنبر، اليوم العالمي لحقوق الإنسان)، لتجديد الالتزام الجماعي بحماية النساء والفتيات وصون كرامتهن وحقوقهن في الفضاءين الواقعي والرقمي.</p>
+      <a class="c24-pill-btn" data-c24-href="depliantPdf" href="/wp-content/uploads/2026/12/Depliant-Violence-Numerique-Campagne-24.pdf" target="_blank" rel="noopener">تحميل المطوية التحسيسية (PDF)</a>
+    </div>
+  </section>
+
+  <!-- 3. 3-COLUMN INSTITUTIONAL BLURBS -->
+  <section class="c24-blurbs" id="objectives-section">
+    <div class="c24-blurb">
+      <h2>الهدف العام للحملة</h2>
+      <p>تعزيز الوعي بمخاطر العنف الرقمي وسبل التعرف عليه والوقاية منه، وترسيخ ثقافة الاحترام والأمن الرقمي، من أجل فضاء رقمي آمن يصون كرامة وحقوق النساء والفتيات ويضمن لهن الحماية والإنصات والمواكبة.</p>
+    </div>
+    <div class="c24-blurb">
+      <h2>الفئات المستهدفة للحملة</h2>
+      <ul>
+        <li>النساء والفتيات من جميع الأوساط ومن مختلف الفئات العمرية.</li>
+        <li>الآباء والأمهات والأسر لتعزيز الحوار الأسري والوقاية من مخاطر الإنترنت.</li>
+        <li>الفاعلون المؤسساتيون وكافة مستخدمي الفضاء الرقمي.</li>
+      </ul>
+    </div>
+    <div class="c24-blurb">
+      <h2>الشركاء والداعمون</h2>
+      <ul>
+        <li>وزارة الأسرة والتنمية الاجتماعية والمساواة</li>
+        <li>صندوق الأمم المتحدة للسكان (UNFPA)</li>
+        <li>الشؤون العالمية كندا (Canada)</li>
+        <li>القطاعات الوزارية والمؤسسات الوطنية</li>
+        <li>المصالح الأمنية والقضائية (الشرطة والدرك الملكي)</li>
+        <li>المجتمع المدني ووسائل الإعلام</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. DEFINITION + 9 OFFICIAL FORMS OF DIGITAL VIOLENCE -->
+  <section class="c24-band-warm" id="digital-violence">
+    <div class="c24-inner">
+      <h2 class="c24-sec-title">العنف الرقمي: كيف نتعرف عليه؟ وكيف نحمي أنفسنا؟</h2>
+      <div class="c24-divider"></div>
+
+      <div class="c24-def-box">
+        <h3>1. ما هو العنف الرقمي؟</h3>
+        <p>العنف الرقمي هو أي فعل يرتكب أو يتيسر أو يتفاقم أو يتضاعف باستخدام تكنولوجيا المعلومات والاتصالات أو غيرها من الوسائل الرقمية، ويتسبب أو من المرجح أن يتسبب في أذى جسدي أو جنسي أو نفسي أو اجتماعي أو سياسي أو اقتصادي أو غير ذلك من انتهاكات الحقوق والحريات.</p>
+      </div>
+
+      <h3 class="c24-sub-h3">2. أشكال العنف الرقمي</h3>
+      <div class="c24-grid-3">
+        <div class="c24-form-card">
+          <div class="c24-icon-circle"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-5 10H9v-2h6v2zm2-4H7V6h10v2z"/></svg></div>
+          <h4>التحرش الرقمي</h4>
+          <p>تلقي رسائل أو مكالمات أو تعليقات مزعجة ومتكررة، تتضمن الإهانات أو التهديدات أو السخرية، بهدف مضايقتك أو إيذائك.</p>
+        </div>
+        <div class="c24-form-card">
+          <div class="c24-icon-circle"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg></div>
+          <h4>التزييف العميق</h4>
+          <p>إنشاء صور أو مقاطع أو تسجيلات مفبركة باستخدام تقنيات الذكاء الاصطناعي، بهدف تقليدك أو تحريف صورتك أو الإضرار بك.</p>
+        </div>
+        <div class="c24-form-card">
+          <div class="c24-icon-circle"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18 8h-1V6c0-2.8-2.2-5-5-5S7 3.2 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.7 1.4-3.1 3.1-3.1s3.1 1.4 3.1 3.1v2z"/></svg></div>
+          <h4>الابتزاز الرقمي</h4>
+          <p>تهديدك بنشر صورك أو مقاطع الخاصة بك أو معلوماتك الخاصة، مقابل الحصول على المال أو إجبارك على القيام بأمر معين.</p>
+        </div>
+        <div class="c24-form-card">
+          <div class="c24-icon-circle"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></div>
+          <h4>خطاب الكراهية</h4>
+          <p>نشر محتوى يتضمن التحريض على كراهيتك أو التمييز ضدك أو ممارسة العنف تجاهك بسبب هويتك أو جنسك.</p>
+        </div>
+        <div class="c24-form-card">
+          <div class="c24-icon-circle"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18 11v2h4v-2h-4zm-2 6.6l3.2 2.4 1.2-1.6-3.2-2.4-1.2 1.6zm4.4-12l-1.2-1.6-3.2 2.4 1.2 1.6 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4z"/></svg></div>
+          <h4>التشهير الرقمي</h4>
+          <p>نشر أخبار أو إشاعات أو معلومات كاذبة أو مسيئة عنك، بهدف تشويه سمعتك والإضرار بصورتك أمام الآخرين.</p>
+        </div>
+        <div class="c24-form-card">
+          <div class="c24-icon-circle"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5c-1.7-4.4-6-7.5-11-7.5zM12 17c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5zm0-8c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3z"/></svg></div>
+          <h4>التتبع والتجسس الرقمي</h4>
+          <p>مراقبة تحركاتك أو أنشطتك الرقمية أو الوصول إلى هاتفك وبياناتك الشخصية دون موافقتك، بما ينتهك خصوصيتك.</p>
+        </div>
+        <div class="c24-form-card">
+          <div class="c24-icon-circle"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-9 4c1.7 0 3 1.3 3 3s-1.3 3-3 3-3-1.3-3-3 1.3-3 3-3zm6 9H5v-1c0-2 4-3.1 6-3.1s6 1.1 6 3.1v1z"/></svg></div>
+          <h4>انتحال الهوية</h4>
+          <p>استخدام بياناتك الشخصية أو إنشاء حساب مزيف باسمك وصورتك، بهدف خداع الآخرين أو الإساءة إليك.</p>
+        </div>
+        <div class="c24-form-card">
+          <div class="c24-icon-circle"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4zm0 10.9h7c-.5 4.1-3.3 7.8-7 8.9V12H5V6.3l7-3.1v8.7z"/></svg></div>
+          <h4>الاستدراج والاستغلال الرقمي</h4>
+          <p>استخدام الوسائل الرقمية لخداعك وكسب ثقتك بهدف استغلالك أو ابتزازك أو انتهاك خصوصيتك وكرامتك.</p>
+        </div>
+        <div class="c24-form-card">
+          <div class="c24-icon-circle"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm1.4 16.1V20h-2.7v-1.9c-1.7-.4-3.1-1.5-3.2-3.4h2c.1 1 .8 1.9 2.6 1.9 2 0 2.4-1 2.4-1.6 0-.8-.4-1.6-2.7-2.1-2.5-.6-4.2-1.6-4.2-3.7 0-1.7 1.4-2.8 3.1-3.2V4h2.7v1.9c1.9.5 2.8 1.9 2.9 3.4h-2c-.1-1.1-.6-1.9-2.2-1.9-1.5 0-2.4.7-2.4 1.6 0 .8.7 1.4 2.7 1.9 2 .5 4.2 1.4 4.2 3.9-.1 1.9-1.4 2.9-3.2 3.3z"/></svg></div>
+          <h4>العنف الاقتصادي عبر الإنترنت</h4>
+          <p>استخدام الوسائل الرقمية للتحكم في أموالك أو مواردك المالية، أو منعك من الوصول إليها، بهدف استغلالك أو إخضاعك أو الإضرار بحقوقك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WARNING SIGNS & VERIFIED OFFICIAL STATISTICS -->
+  <section class="c24-band-white" id="statistics-section">
+    <div class="c24-inner">
+      <h2 class="c24-sec-title-r">3. علامات تنبهك إلى وجود خطر</h2>
+      <div class="c24-grid-2" style="margin-bottom:44px;">
+        <div class="c24-warn-card">⚠ تلقي رسائل أو مكالمات متكررة ومزعجة، مع إلحاح على الرد الفوري.</div>
+        <div class="c24-warn-card">⚠ وجود شخص يراقب هاتفك أو يطالبك بكلمات المرور الخاصة بك أو يمنعك من التواصل مع الآخرين.</div>
+        <div class="c24-warn-card">⚠ العثور على صورك أو معلوماتك الشخصية منشورة دون موافقتك.</div>
+        <div class="c24-warn-card">⚠ تعرضك للتهديد بنشر صورك أو أسرارك أو معلوماتك الشخصية.</div>
+      </div>
+
+      <h2 class="c24-sec-title">4. الإحصائيات الرسمية</h2>
+      <div class="c24-divider"></div>
+      <div class="c24-grid-4">
+        <div class="c24-stat-card">
+          <div class="c24-stat-num">1,5 مليون</div>
+          <p>تعرضت حوالي 1,5 مليون امرأة في المغرب للعنف الإلكتروني خلال سنة 2019.</p>
+        </div>
+        <div class="c24-stat-card">
+          <div class="c24-stat-num">1 من كل 7</div>
+          <p>تعرضت امرأة واحدة من كل سبع نساء في المغرب للعنف الإلكتروني.</p>
+        </div>
+        <div class="c24-stat-card">
+          <div class="c24-stat-num">86%</div>
+          <p>الرجال يرتكبون 86% من حالات العنف الإلكتروني، وأغلبهم (72%) أشخاص لا تعرفهم الضحية.</p>
+        </div>
+        <div class="c24-stat-card">
+          <div class="c24-stat-num">60%</div>
+          <p>في الدول العربية، تعرضت 60% من النساء مستخدمات الإنترنت للعنف عبر الإنترنت، أي ثلاث نساء تقريباً من كل خمس.</p>
+        </div>
+      </div>
+      <p class="c24-source"><strong>المصدر:</strong> المندوبية السامية للتخطيط، البحث الوطني حول العنف ضد النساء والرجال 2019 &nbsp;|&nbsp; هيئة الأمم المتحدة للمرأة، أسئلة وأجوبة حول العنف ضد النساء في العصر الرقمي، 2025.</p>
+    </div>
+  </section>
+
+  <!-- 6. MOROCCAN PENAL CODE LEGAL PROTECTIONS -->
+  <section class="c24-band-warm" id="law-section">
+    <div class="c24-inner">
+      <h2 class="c24-sec-title">5. ماذا يقول القانون المغربي؟</h2>
+      <div class="c24-divider"></div>
+      <div class="c24-grid-3">
+        <div class="c24-law-card">
+          <div>
+            <span class="c24-law-badge">الفصل 1-447</span>
+            <h3>نشر أو تسجيل صور أو أقوال شخص دون موافقته</h3>
+            <p>كل من قام عمداً، وبأي وسيلة بما في ذلك الأنظمة المعلوماتية، بالتقاط أو تسجيل أو بث أو توزيع أقوال أو معلومات صادرة بشكل خاص أو سري دون موافقة أصحابها. يعاقب بنفس العقوبة، من قام عمداً وبأي وسيلة، بتثبيت أو تسجيل أو بث أو توزيع صورة شخص أثناء تواجده في مكان خاص دون موافقته.</p>
+          </div>
+          <div class="c24-law-penalty">العقوبة: يعاقب بالحبس من ستة أشهر إلى ثلاث سنوات وغرامة من 2.000 إلى 20.000 درهم</div>
+        </div>
+        <div class="c24-law-card">
+          <div>
+            <span class="c24-law-badge">الفصل 2-447</span>
+            <h3>نشر صور أو مقاطع مفبركة والادعاءات الكاذبة</h3>
+            <p>كل من قام بأي وسيلة بما في ذلك الأنظمة المعلوماتية، ببث أو توزيع تركيبة مكونة من أقوال شخص أو صورته، دون موافقته، أو قام ببث أو توزيع ادعاءات أو وقائع كاذبة، بقصد المس بالحياة الخاصة للأشخاص أو التشهير بهم.</p>
+          </div>
+          <div class="c24-law-penalty">العقوبة: يعاقب بالحبس من سنة واحدة إلى ثلاث سنوات وغرامة من 2.000 إلى 20.000 درهم</div>
+        </div>
+        <div class="c24-law-card">
+          <div>
+            <span class="c24-law-badge">الفصل 1-1-503</span>
+            <h3>التحرش الجنسي عبر الوسائل الرقمية</h3>
+            <p>يعتبر مرتكباً لجريمة التحرش الجنسي كل من أمعن في مضايقة الغير في الحالات التالية: 1) في الفضاءات العمومية أو غيرها، بأفعال أو أقوال أو إشارات ذات طبيعة جنسية أو لأغراض جنسية. 2) بواسطة رسائل مكتوبة أو هاتفية أو إلكترونية أو تسجيلات أو صور ذات طبيعة جنسية أو لأغراض جنسية. وتضاعف العقوبة إذا كان مرتكب الفعل زميلاً في العمل أو من الأشخاص المكلفين بحفظ النظام والأمن.</p>
+          </div>
+          <div class="c24-law-penalty">العقوبة: يعاقب بالحبس من شهر واحد إلى ستة أشهر وغرامة من 2.000 إلى 10.000 درهم أو بإحدى هاتين العقوبتين</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PREVENTION, 7 ACTION STEPS & DOCUMENTATION -->
+  <section class="c24-band-white" id="protection-section">
+    <div class="c24-inner">
+      <div class="c24-grid-2" style="gap:24px;margin-bottom:36px;">
+        <div class="c24-panel">
+          <h2 class="c24-sec-title-r">6. كيف تحمين نفسك؟</h2>
+          <ul class="c24-check-list">
+            <li>استخدمي كلمات مرور قوية ومختلفة لكل حساب من حساباتك، ولا تشاركيها مع أي شخص.</li>
+            <li>فعّلي خاصية التحقق بخطوتين، واضبطي إعدادات الخصوصية في حساباتك، خاصة ما يتعلق بالأشخاص الذين يمكنهم الاطلاع على معلوماتك.</li>
+            <li>فكري جيداً قبل نشر صورك أو موقعك أو معلوماتك الشخصية على الإنترنت.</li>
+            <li>لا تفتحي الروابط المشبوهة، ولا تشاركي رموز التحقق مع أي شخص.</li>
+            <li>راجعي التطبيقات المثبتة على هاتفك، واحذفي التطبيقات التي لا تعرفين مصدرها أو الغرض منها.</li>
+          </ul>
+          <div class="c24-dual-tips">
+            <div class="c24-tip-parents">
+              <h4>للآباء</h4>
+              <p>تحدثوا مع أبنائكم عن مخاطر الإنترنت، وكونوا قريبين منهم ليلجؤوا إليكم دون خوف.</p>
+            </div>
+            <div class="c24-tip-girls">
+              <h4>للفتيات</h4>
+              <p>لا تترددي في إخبار شخص بالغ تثقين به إذا تعرضتِ لأي مضايقة أو تهديد عبر الإنترنت.</p>
+            </div>
+          </div>
+        </div>
+        <div class="c24-panel">
+          <h2 class="c24-sec-title-r">7. ماذا تفعلين إذا تعرضت للعنف الرقمي؟</h2>
+          <ol class="c24-steps-list">
+            <li><strong>لا تستجيبي للمعتدي واحتفظي بالأدلة:</strong> التقطي صوراً للشاشة تتضمن الرسائل والحسابات والمنشورات، واحتفظي بها قبل حذفها أو اختفائها.</li>
+            <li><strong>احظري حساب المعتدي:</strong> وإذا أنشأ حسابات جديدة لمضايقتك، احظريها وأبلغي عنها أيضاً.</li>
+            <li><strong>أبلغي إدارة المنصة الرقمية</strong> (فيسبوك، إنستغرام، واتساب...) عن المحتوى أو الحساب المسيء، باستخدام خاصية الإبلاغ.</li>
+            <li><strong>أمّني حساباتك:</strong> غيّري كلمات المرور وفعّلي خاصية التحقق بخطوتين.</li>
+            <li><strong>تحدثي مع شخص تثقين به</strong> من أفراد أسرتك أو أصدقائك، ولا تتحملي الاعتداء بمفردك.</li>
+            <li><strong>اطلبي المساعدة وقدّمي شكاية لدى الجهات المختصة:</strong> يمكنك التوجه إلى مقر الشرطة أو الدرك الملكي، أو الاستعانة بالقنوات الإلكترونية المتاحة للتبليغ.</li>
+            <li><strong>إذا كنتِ في خطر مباشر:</strong> اتصلي بالشرطة على الرقم <strong>(19)</strong>، أو بالدرك الملكي على الرقم <strong>(177)</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2 class="c24-sec-title-r">8. كيف توثقين الاعتداء؟</h2>
+      <div class="c24-grid-3" style="margin-bottom:40px;">
+        <div class="c24-doc-card">
+          <h4>هوية الحساب</h4>
+          <p>دوّني اسم المستخدم (Username) أو رقم الهاتف المرتبط بالحساب المعتدي بدقة.</p>
+        </div>
+        <div class="c24-doc-card">
+          <h4>التاريخ والساعة</h4>
+          <p>احتفظي بلقطات شاشة تظهر تاريخ الرسائل ووقتها بوضوح.</p>
+        </div>
+        <div class="c24-doc-card">
+          <h4>الرابط (URL)</h4>
+          <p>إذا وقع الاعتداء عبر موقع إلكتروني أو منشور، انسخي رابطه واحتفظي به إلى جانب لقطة الشاشة.</p>
+        </div>
+      </div>
+
+      <!-- 8. EMERGENCY HELP DIRECTORY -->
+      <div class="c24-help-box" id="help-section">
+        <h2>9. أين تجدين المساعدة؟</h2>
+        <p class="c24-help-sub">لا تترددي في طلب المساعدة؛ فالتعرض للعنف الرقمي ليس خطأك، ومن حقك الحماية والإنصات والمواكبة.</p>
+        <div class="c24-help-grid">
+          <div class="c24-num-card">
+            <h3>الشرطة</h3>
+            <a href="tel:19">19</a>
+          </div>
+          <div class="c24-num-card">
+            <h3>الدرك الملكي</h3>
+            <a href="tel:177">177</a>
+          </div>
+          <div class="c24-cell-card">
+            <h3>الخلية المركزية للتكفل بالنساء ضحايا العنف</h3>
+            <p style="font-size:12.5px;color:#8A5A44;margin-bottom:10px;">La Cellule Centrale de Prise en Charge des Femmes Victimes de Violence</p>
+            <p><strong>العنوان:</strong> ملحقة وزارة التضامن والإدماج الاجتماعي والأسرة بشارع الأبطال - الرباط</p>
+            <p><strong>الهاتف:</strong> <a href="tel:+212537276569" dir="ltr">05.37.27.65.69</a></p>
+            <p style="margin:0;"><strong>البريد الإلكتروني:</strong> <a href="mailto:cellule.centrale@social.gov.ma" dir="ltr">cellule.centrale@social.gov.ma</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. VISUAL IDENTITY GOLD BOX WITH OVERHANGING STUDIO PREVIEW -->
+  <section class="c24-vid-outer" id="visual-identity">
+    <div class="c24-vid-box">
+      <div class="c24-vid-img-col">
+        <img data-c24-src="chartPrev" src="/wp-content/uploads/2026/12/charte-graphique-24-preview.jpg" alt="الهوية البصرية للحملة الوطنية 24 لوقف العنف ضد النساء والفتيات" />
+      </div>
+      <div class="c24-vid-text-col">
+        <h3>الهوية البصرية للحملة الوطنية 24 لوقف العنف ضد النساء والفتيات</h3>
+        <p>يمكنكم تحميل الوسائط والملصقات الرسمية (بالعربية والفرنسية) والمطوية التحسيسية الخاصة بالحملة الوطنية 24 لوقف العنف ضد النساء والفتيات من خلال الروابط التالية:</p>
+        <div class="c24-dl-actions">
+          <a class="c24-zip-btn" data-c24-href="kitZip" href="/wp-content/uploads/2026/12/Identite-Visuelle-Campagne-24.zip" target="_blank" rel="noopener">تحميل الهوية البصرية (ZIP)</a>
+          <div class="c24-sec-dl-row">
+            <a class="c24-outline-btn" data-c24-href="affichesPdf" href="/wp-content/uploads/2026/12/Affiches-Campagne-Nationale-24-AR-FR.pdf" target="_blank" rel="noopener">الملصق الرسمي (PDF)</a>
+            <a class="c24-outline-btn alt" data-c24-href="depliantPdf" href="/wp-content/uploads/2026/12/Depliant-Violence-Numerique-Campagne-24.pdf" target="_blank" rel="noopener">المطوية التحسيسية (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. BILINGUAL OFFICIAL POSTERS SHOWCASE -->
+  <section class="c24-posters-wrap" id="posters-gallery">
+    <h2 class="c24-sec-title">الملصقات الرسمية للحملة الوطنية 24 (بالعربية والفرنسية)</h2>
+    <div class="c24-divider"></div>
+    <div class="c24-grid-2" style="gap:24px;">
+      <div class="c24-poster-card">
+        <a data-c24-href="affichesPdf" href="/wp-content/uploads/2026/12/Affiches-Campagne-Nationale-24-AR-FR.pdf" target="_blank" rel="noopener">
+          <img data-c24-src="posterAr" src="/wp-content/uploads/2026/12/poster-24-ar.png" alt="الملصق الرسمي للحملة الوطنية 24 بالعربية" />
+        </a>
+        <p>الملصق الرسمي — النسخة العربية</p>
+      </div>
+      <div class="c24-poster-card">
+        <a data-c24-href="affichesPdf" href="/wp-content/uploads/2026/12/Affiches-Campagne-Nationale-24-AR-FR.pdf" target="_blank" rel="noopener">
+          <img data-c24-src="posterFr" src="/wp-content/uploads/2026/12/poster-24-fr.png" alt="Affiche officielle 24e Campagne nationale en français" />
+        </a>
+        <p dir="ltr">Affiche officielle — Version Française</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  if (!window.C24_MEDIA) return;
+  document.querySelectorAll('[data-c24-src]').forEach(function(el){
+    var k = el.getAttribute('data-c24-src');
+    if (window.C24_MEDIA[k]) el.setAttribute('src', window.C24_MEDIA[k]);
+  });
+  document.querySelectorAll('[data-c24-href]').forEach(function(el){
+    var k = el.getAttribute('data-c24-href');
+    if (window.C24_MEDIA[k]) el.setAttribute('href', window.C24_MEDIA[k]);
+  });
+})();
+</script>

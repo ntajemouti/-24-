@@ -1,0 +1,6 @@
+﻿.DS_Store
+Thumbs.db
+*.sql
+wp-config.php
+*.log
+
